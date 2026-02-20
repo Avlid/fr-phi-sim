@@ -1,10 +1,12 @@
-# FR-Toy-Simulator: Prediction P6 Demonstration
+# FR-Phi-Sim: Prediction P6 Demonstration
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18716613.svg)](https://doi.org/10.5281/zenodo.18716613)
 
 A reproducible computational exploration of **Prediction P6** from:
 
 > *R = Ψ_Q × Φ_Q: A Unified Theory of Reality, Consciousness and the Quantum Field*  
-> Gemensam Research Initiative, 2025. Version 3.1.  
-> DOI: 10.5281/zenodo.18716079
+> Gemensam Research Initiative, 2025. Version 3.2.  
+> DOI: [10.5281/zenodo.18716613](https://doi.org/10.5281/zenodo.18716613)
 
 ---
 
@@ -12,10 +14,23 @@ A reproducible computational exploration of **Prediction P6** from:
 
 Tests whether **FR-type logical contradiction scales monotonically with agent capacity**.
 
-**P6 (from the paper):**  
+**P6 (from the paper):**
 > In experimental FR-type scenarios, the degree of logical contradiction between agent records should scale monotonically with the Φ_Q of the agents involved. At Φ_Q ≈ 0 (mechanical detectors), no contradiction should emerge. At high Φ_Q, the full FR paradox should appear.
 
 This repo operationalizes that prediction as a testable simulation.
+
+---
+
+## Results (v4.1.0)
+
+| Metric | Value |
+|--------|-------|
+| Spearman ρ | 0.9977 |
+| Permutation p | 0.001 (conservative (b+1)/(m+1)) |
+| Binomial MLE α̂ | 2.989 |
+| 95% CI | [2.851, 3.127] |
+| α=3 inside CI | ✓ True |
+| Sham FP rate | 0/50 |
 
 ---
 
@@ -37,8 +52,17 @@ This is a **toy model**. It makes the following simplifications:
 
 P6 is **falsified** if:
 - Spearman ρ ≤ 0, OR
-- Permutation p ≥ 0.05, OR  
+- Permutation p ≥ 0.05, OR
 - Sham contradiction rate > 0 (systematic false positive in pipeline)
+
+---
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+python run_demo.py
+```
 
 ---
 
@@ -47,29 +71,21 @@ P6 is **falsified** if:
 ```
 fr_repo/
 ├── fr_sim/
-│   └── fr_game.py          # Core FR inference game
+│   └── fr_game.py                    # Core FR inference game
 ├── agent_capacity/
-│   └── capacity_model.py   # Capacity proxy & sweep
+│   └── capacity_model.py             # Capacity proxy & sweep
 ├── metrics/
-│   └── contradiction_metrics.py  # M1/M2/M3 metrics + monotonicity test
+│   └── contradiction_metrics.py      # Metrics + MLE exponent fit
 ├── controls/
-│   └── null_models.py      # Sham runs, random baseline, permutation test
-├── run_demo.py             # Main script
-└── results/                # Generated outputs
+│   └── null_models.py                # Sham runs, permutation test
+├── run_demo.py                       # Main script
+├── CITATION.cff                      # Citation metadata
+├── requirements.txt
+└── results/                          # Generated outputs
     ├── p6_sweep.csv
     ├── p6_sweep.png
     ├── controls_report.json
     └── summary_report.txt
-```
-
----
-
-## Quick start
-
-```bash
-pip install numpy scipy matplotlib
-cd fr_repo
-python run_demo.py
 ```
 
 ---
