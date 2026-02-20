@@ -1,0 +1,25 @@
+
+P6 DEMONSTRATION SUMMARY (v4.1)
+==========================================
+Contradiction = forbidden_pattern (1,1,1) AND full inference chain
+Theory        = (1/8) · capacity³
+
+RESULTS
+-------
+Spearman ρ       = 0.9977
+Permutation p    = 0.0010  [conservative (b+1)/(m+1)]
+Exponent (MLE)   = α̂=2.989  CI95=(2.8512842032282424, 3.127235881700845)  (k fixed to 1/8)
+α CI includes 3  = True
+
+CONTROLS
+--------
+Sham (cap=0)       : 0.000000  PASS=True
+Random baseline    : 0.1250  (expected 0.125)
+False positive rate: 0.0000  over 50 sham runs
+
+INTERPRETATION
+--------------
+- Monotonic scaling is observed under the toy operationalization.
+- Exponent α is estimated with binomial MLE (preferred over log-log OLS).
+- This is a formal specification and sanity-check of P6, not physical evidence.
+- Next step: quantum circuit implementation (Cirq/Qiskit).

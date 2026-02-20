@@ -1,0 +1,68 @@
+{
+  "sham": {
+    "test": "sham_run",
+    "capacity": 0.0,
+    "n_rounds": 10000,
+    "contradiction_rate": 0.0,
+    "expected": 0.0,
+    "pass": true,
+    "note": "Pure detectors should produce zero FR contradictions"
+  },
+  "random_baseline": {
+    "test": "random_baseline",
+    "n_rounds": 10000,
+    "contradiction_rate": 0.125,
+    "expected": 0.125,
+    "within_2sigma": true,
+    "note": "Pure random baseline; forbidden pattern rate should be ~1/8"
+  },
+  "permutation_test": {
+    "test": "permutation_test",
+    "observed_rho": 0.9977246841962695,
+    "b_ge_observed": 0,
+    "n_permutations": 1000,
+    "permutation_p_value": 0.000999000999000999,
+    "null_95th_percentile": 0.5148077137633719,
+    "significant": true,
+    "note": "Conservative Monte Carlo p-value: (b+1)/(m+1)"
+  },
+  "false_positive_audit": {
+    "test": "false_positive_audit",
+    "n_sham_runs": 50,
+    "n_rounds_each": 5000,
+    "false_positive_count": 0,
+    "false_positive_rate": 0.0,
+    "mean_sham_rate": 0.0,
+    "max_sham_rate": 0.0,
+    "pass": true,
+    "note": "Pipeline sham false-positive audit"
+  },
+  "monotonicity": {
+    "spearman_rho": 0.9977246841962695,
+    "p_value": 7.45910345101371e-12,
+    "interpretation": "STRONG SUPPORT for monotonic scaling (as specified in toy protocol)",
+    "p6_supported": true,
+    "n_capacity_levels": 11
+  },
+  "alpha_mle_fixed_k": {
+    "alpha_hat": 2.9892600424645437,
+    "alpha_se": 0.07039583634505159,
+    "alpha_ci95": [
+      2.8512842032282424,
+      3.127235881700845
+    ],
+    "k_hat": 0.125,
+    "alpha_near_3": true,
+    "note": "Binomial MLE (k fixed to 0.125): \u03b1\u0302=2.989 \u00b1 0.138 (95% approx); CI includes 3",
+    "method": "binomial_mle_fixed_k",
+    "n_points": 11
+  },
+  "alpha_loglog_ols": {
+    "alpha_hat": 2.7529667670624987,
+    "alpha_se": 0.09882350473756897,
+    "k_hat": 0.11411842659509679,
+    "r_squared": 0.9910604276876663,
+    "alpha_near_3": false,
+    "note": "log-log OLS: \u03b1\u0302=2.75\u00b10.20; NOT consistent with cap\u00b3"
+  }
+}
