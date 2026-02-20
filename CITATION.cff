@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "fr-phi-sim: FR Toy Simulator for Prediction P6"
+abstract: >
+  A reproducible toy implementation of Prediction P6 from
+  R = Ψ_Q × Φ_Q (v3.2). Demonstrates that FR-type logical
+  contradiction scales monotonically with agent capacity,
+  with binomial MLE exponent α̂ = 2.989 (95% CI [2.851, 3.127]).
+  Includes sham null controls and permutation test.
+authors:
+  - name: "Gemensam Research Initiative"
+    website: "https://genomlys.se"
+repository-code: "https://github.com/Avlid/fr-phi-sim"
+version: "4.1.0"
+date-released: "2025-02-20"
+license: CC-BY-4.0
+keywords:
+  - quantum mechanics
+  - Frauchiger-Renner
+  - integrated information theory
+  - consciousness
+  - agent capacity
+  - toy model
+references:
+  - type: article
+    title: "R = Ψ_Q × Φ_Q: A Unified Theory of Reality, Consciousness and the Quantum Field"
+    authors:
+      - name: "Gemensam Research Initiative"
+    year: 2025
+    notes: "Version 3.2. Preprint."
+  - type: article
+    title: "Integrated Information-induced quantum collapse"
+    authors:
+      - family-names: Kremnizer
+        given-names: K.
+      - family-names: Ranchin
+        given-names: A.
+    year: 2014
+    url: "https://arxiv.org/abs/1405.0879"
+  - type: article
+    title: "Single-world interpretations of quantum theory cannot be self-consistent"
+    authors:
+      - family-names: Frauchiger
+        given-names: D.
+      - family-names: Renner
+        given-names: R.
+    year: 2018
+    journal: "Nature Communications"
+    volume: 9
+    pages: 3711
